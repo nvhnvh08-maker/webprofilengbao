@@ -64,7 +64,8 @@
 
   function khoiTaoDay() {
     doKichThuoc();
-    const huongX = 0.4;
+    const laManHinhNho = window.innerWidth <= 960;
+    const huongX = laManHinhNho ? 0 : 0.4;
     const huongY = Math.sqrt(1 - huongX * huongX);
     chuoiDiem.length = 0;
 
@@ -200,7 +201,7 @@
   theDeo.addEventListener('pointercancel', ketThucKeo);
 
   khoiTaoDay();
-  window.addEventListener('resize', doKichThuoc);
+  window.addEventListener('resize', khoiTaoDay);
 
   // Giảm chuyển động cho người dùng bật prefers-reduced-motion
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

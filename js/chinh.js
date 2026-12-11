@@ -112,11 +112,13 @@
   }
 
   try {
-    if (localStorage.getItem('gbao_music_collapsed') === '1' && hopNhac) {
+    const daLuu = localStorage.getItem('gbao_music_collapsed');
+    // Trên điện thoại mặc định thu gọn để trình phát nhạc không che chữ phần Hero
+    if ((daLuu === '1' || (daLuu === null && window.innerWidth <= 768)) && hopNhac) {
       hopNhac.classList.add('is-collapsed');
     }
   } catch {
-    // Bỏ qua nếu không đọc được storage
+    if (window.innerWidth <= 768 && hopNhac) hopNhac.classList.add('is-collapsed');
   }
 
   if (nutThuGon) nutThuGon.addEventListener('click', () => datTrangThaiThuGon(true));
