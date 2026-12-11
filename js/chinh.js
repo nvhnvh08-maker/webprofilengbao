@@ -1,6 +1,10 @@
 (() => {
   const layEl = (id) => document.getElementById(id);
 
+  // Luôn đưa trang về đầu khi tải lại, tránh trình duyệt tự nhớ vị trí cuộn cũ
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) window.scrollTo(0, 0);
+
   // Màn hình khởi động mở màn trước khi hiện nội dung chính
   const manKhoiDong = layEl('boot');
   const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)').matches;
