@@ -1,9 +1,16 @@
 (() => {
   const layEl = (id) => document.getElementById(id);
 
-  // Luôn đưa trang về đầu khi tải lại, tránh trình duyệt tự nhớ vị trí cuộn cũ
+  // Ép cuộn về đầu trang ở mọi thời điểm trình duyệt có thể khôi phục vị trí cũ (đặc biệt trên Safari iOS)
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (!location.hash) window.scrollTo(0, 0);
+  const veDauTrang = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  veDauTrang();
+  window.addEventListener('DOMContentLoaded', veDauTrang);
+  window.addEventListener('load', () => {
+    veDauTrang();
+    setTimeout(veDauTrang, 50);
+  });
+  window.addEventListener('pageshow', veDauTrang);
 
   // Màn hình khởi động mở màn trước khi hiện nội dung chính
   const manKhoiDong = layEl('boot');
