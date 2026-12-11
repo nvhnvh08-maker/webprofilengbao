@@ -1,0 +1,90 @@
+(() => {
+  const layEl = (id) => document.getElementById(id);
+
+  // Hiện dần các khối khi cuộn tới
+  const danhSachKhoi = document.querySelectorAll('.scroll-reveal');
+  if ('IntersectionObserver' in window) {
+    const boQuanSat = new IntersectionObserver(
+      (cacMuc) => {
+        cacMuc.forEach((muc) => {
+          if (!muc.isIntersecting) return;
+          muc.target.classList.add('is-visible');
+          boQuanSat.unobserve(muc.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+    );
+    danhSachKhoi.forEach((khoi) => boQuanSat.observe(khoi));
+  } else {
+    danhSachKhoi.forEach((khoi) => khoi.classList.add('is-visible'));
+  }
+
+  // Trạng thái thanh điều hướng và vạch tiến độ đọc trang
+  const thanhNav = layEl('navbar');
+  const vachTienDo = layEl('scroll-progress');
+  function capNhatThanhCuon() {
+    const viTriCuon = window.scrollY;
+    const chieuCaoToiDa = document.documentElement.scrollHeight - window.innerHeight;
+    if (thanhNav) thanhNav.classList.toggle('is-scrolled', viTriCuon > 24);
+    if (vachTienDo) {
+      const tiLe = chieuCaoToiDa > 0 ? viTriCuon / chieuCaoToiDa : 0;
+      vachTienDo.style.transform = `scaleX(${tiLe})`;
+    }
+  }
+  window.addEventListener('scroll', capNhatThanhCuon, { passive: true });
+  capNhatThanhCuon();
+
+  // Sao chép địa chỉ email liên hệ
+  const nutSaoChepEmail = layEl('copy-email-btn');
+  if (nutSaoChepEmail) {
+    nutSaoChepEmail.addEventListener('click', () => {
+      const email = nutSaoChepEmail.dataset.email || 'contact@gbaodev.vn';
+      const nhan = nutSaoChepEmail.querySelector('span');
+      const noiDungGoc = nhan ? nhan.textContent : email;
+
+      const hienThongBao = (thongBao) => {
+        if (!nhan) return;
+        nhan.textContent = thongBao;
+        setTimeout(() => {
+          nhan.textContent = noiDungGoc;
+        }, 2000);
+      };
+
+      if (!navigator.clipboard) {
+        hienThongBao(email);
+        return;
+      }
+
+      navigator.clipboard
+        .writeText(email)
+        .then(() => hienThongBao('Đã sao chép email'))
+        .catch(() => hienThongBao(email));
+    });
+  }
+
+  // Lưu trạng thái thu gọn trình phát nhạc
+  const hopNhac = layEl('music-widget');
+  const nutThuGon = layEl('music-collapse-btn');
+  const nutMoRong = layEl('music-mini');
+
+  function datTrangThaiThuGon(thuGon) {
+    if (!hopNhac) return;
+    hopNhac.classList.toggle('is-collapsed', thuGon);
+    try {
+      localStorage.setItem('gbao_music_collapsed', thuGon ? '1' : '0');
+    } catch {
+      // Trình duyệt chặn storage thì bỏ qua
+    }
+  }
+
+  try {
+    if (localStorage.getItem('gbao_music_collapsed') === '1' && hopNhac) {
+      hopNhac.classList.add('is-collapsed');
+    }
+  } catch {
+    // Bỏ qua nếu không đọc được storage
+  }
+
+  if (nutThuGon) nutThuGon.addEventListener('click', () => datTrangThaiThuGon(true));
+  if (nutMoRong) nutMoRong.addEventListener('click', () => datTrangThaiThuGon(false));
+})();
