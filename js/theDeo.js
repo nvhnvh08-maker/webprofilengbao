@@ -65,7 +65,8 @@
   function khoiTaoDay() {
     doKichThuoc();
     const laManHinhNho = window.innerWidth <= 960;
-    const huongX = laManHinhNho ? 0 : 0.4;
+    // Trên điện thoại cho lệch nhẹ 0.16 để thẻ đung đưa tự nhiên mà không chạm mép màn hình
+    const huongX = laManHinhNho ? 0.16 : 0.4;
     const huongY = Math.sqrt(1 - huongX * huongX);
     chuoiDiem.length = 0;
 
