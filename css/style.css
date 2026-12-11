@@ -47,6 +47,91 @@ body {
   color: var(--text-muted);
 }
 
+/* Màn hình khởi động */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.boot-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--bg-deep);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.boot-half.t {
+  top: 0;
+}
+
+.boot-half.b {
+  bottom: 0;
+}
+
+.boot.is-done .boot-half.t {
+  transform: translateY(-100%);
+}
+
+.boot.is-done .boot-half.b {
+  transform: translateY(100%);
+}
+
+.boot-inner {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 84vw);
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.boot.is-done .boot-inner {
+  opacity: 0;
+}
+
+.boot-log {
+  min-height: 92px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.boot-log b {
+  color: var(--positive);
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+.boot-bar {
+  height: 2px;
+  background: var(--border-hairline);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.boot-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.boot-pct {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
 .container {
   width: 100%;
   max-width: 1120px;

@@ -1,6 +1,40 @@
 (() => {
   const layEl = (id) => document.getElementById(id);
 
+  // Màn hình khởi động mở màn trước khi hiện nội dung chính
+  const manKhoiDong = layEl('boot');
+  const giamChuyenDong = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (manKhoiDong && !giamChuyenDong) {
+    const khungLog = manKhoiDong.querySelector('.boot-log');
+    const thanhTienTrinh = manKhoiDong.querySelector('.boot-bar i');
+    const phanTramEl = layEl('boot-n');
+    const cacBuoc = ['node --version', 'mount /public', 'load lanyard.physics', 'ready gbaodev.vn'];
+
+    cacBuoc.forEach((dong, i) => {
+      setTimeout(() => {
+        if (khungLog) khungLog.insertAdjacentHTML('beforeend', `<div><b>[ OK ]</b>${dong}</div>`);
+      }, 120 + i * 240);
+    });
+
+    const batDau = performance.now();
+    const thoiLuong = 1250;
+    (function capNhat(bayGio) {
+      const tienDo = Math.min((bayGio - batDau) / thoiLuong, 1);
+      const muot = 1 - Math.pow(1 - tienDo, 3);
+      if (thanhTienTrinh) thanhTienTrinh.style.transform = `scaleX(${muot})`;
+      if (phanTramEl) phanTramEl.textContent = `${Math.round(muot * 100)}%`;
+
+      if (tienDo < 1) {
+        requestAnimationFrame(capNhat);
+      } else {
+        manKhoiDong.classList.add('is-done');
+        setTimeout(() => manKhoiDong.remove(), 800);
+      }
+    })(batDau);
+  } else if (manKhoiDong) {
+    manKhoiDong.remove();
+  }
+
   // Hiện dần các khối khi cuộn tới
   const danhSachKhoi = document.querySelectorAll('.scroll-reveal');
   if ('IntersectionObserver' in window) {
