@@ -54,10 +54,12 @@
     const khungNeo = diemNeo.getBoundingClientRect();
     rongSan = khungSan.width;
     caoSan = khungSan.height;
-    neoX = khungNeo.left - khungSan.left + khungNeo.width / 2;
+    const laManHinhNho = window.innerWidth <= 960;
+    neoX = laManHinhNho ? rongSan / 2 : khungNeo.left - khungSan.left + khungNeo.width / 2;
     rongThe = theDeo.offsetWidth;
     caoThe = theDeo.offsetHeight;
-    chieuDaiDot = (DIEM_NGHI_Y - DIEM_TREO_Y) / (SO_DOT - 1);
+    const diemNghiY = laManHinhNho ? 124 : DIEM_NGHI_Y;
+    chieuDaiDot = (diemNghiY - DIEM_TREO_Y) / (SO_DOT - 1);
   }
 
   function khoiTaoDay() {
@@ -137,8 +139,9 @@
       rangBuocKhoangCach(moc, diemCuoi, caoThe);
     }
 
+    const leNgang = Math.min(rongThe / 2 + 12, rongSan / 2 - 10);
     [moc, diemCuoi].forEach((d) => {
-      d.x = Math.max(10, Math.min(rongSan - 10, d.x));
+      d.x = Math.max(leNgang, Math.min(rongSan - leNgang, d.x));
       d.y = Math.min(d.y, caoSan - 10);
     });
   }

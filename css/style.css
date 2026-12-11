@@ -1169,12 +1169,22 @@ body {
    RESPONSIVE
    ========================================= */
 @media (max-width: 960px) {
+  .hero {
+    padding: 88px 0 64px;
+    align-items: flex-start;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
   }
   .hero-visual {
-    min-height: 420px;
+    order: -1;
+    min-height: 430px;
+    width: 100%;
+  }
+  .lanyard-card {
+    width: 248px;
+    height: 344px;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -1198,7 +1208,10 @@ body {
 
 @media (max-width: 560px) {
   .hero {
-    padding: 96px 0 64px;
+    padding: 88px 0 64px;
+  }
+  .hero-visual {
+    min-height: 400px;
   }
   .cards-grid {
     grid-template-columns: 1fr;
