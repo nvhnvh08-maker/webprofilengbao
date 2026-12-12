@@ -10,12 +10,20 @@
 
   if (!sanKhau || !theDeo || !diemNeo) return;
 
-  // Ảnh đại diện trên thẻ dùng trực tiếp link mới của sếp
+  // Ảnh đại diện trên thẻ dùng trực tiếp link mới của sếp, có tự thử lại 1 lần nếu mạng chậm
   const ANH_DAI_DIEN = 'https://files.catbox.moe/2id3vl.jpeg';
   if (anhThe) {
+    let daThuLai = false;
     anhThe.addEventListener('load', () => anhThe.classList.add('is-loaded'));
+    anhThe.addEventListener('error', () => {
+      if (daThuLai) return;
+      daThuLai = true;
+      setTimeout(() => {
+        anhThe.src = `${ANH_DAI_DIEN}?retry=1`;
+      }, 1500);
+    });
     anhThe.src = ANH_DAI_DIEN;
-    if (anhThe.complete) anhThe.classList.add('is-loaded');
+    if (anhThe.complete && anhThe.naturalWidth > 0) anhThe.classList.add('is-loaded');
   }
 
   // Tạo mã vạch cố định để thẻ nhìn thật hơn, không bị nhảy mỗi lần tải lại
@@ -169,6 +177,7 @@
     gocNghiengY += (Math.max(-24, Math.min(24, vanTocX * 2)) - gocNghiengY) * 0.08;
 
     theDeo.style.transform = `translate3d(${(moc.x - rongThe / 2).toFixed(2)}px, ${moc.y.toFixed(2)}px, 0) rotate(${gocXoay.toFixed(2)}deg) perspective(900px) rotateY(${gocNghiengY.toFixed(2)}deg)`;
+    theDeo.style.setProperty('--sheen', `${(50 + gocXoay * 2.4).toFixed(1)}%`);
   }
 
   const layToaDoTrongSan = (e) => {

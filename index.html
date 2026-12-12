@@ -128,8 +128,10 @@
             </svg>
           </div>
           <div class="card-face">
+            <div class="card-fallback mono" aria-hidden="true">GB</div>
             <img id="card-avatar-img" class="card-photo" src="https://files.catbox.moe/2id3vl.jpeg" alt="Ảnh đại diện Gia Bảo" draggable="false" />
             <div class="card-shade"></div>
+            <div class="card-sheen" aria-hidden="true"></div>
             <div class="card-head mono">
               <span>gbaodev.vn</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -188,19 +190,30 @@
               <div class="terminal-dots" aria-hidden="true">
                 <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
               </div>
-              <span class="terminal-title mono">gbaodev@node:~/core</span>
+              <div class="terminal-tabs mono" role="tablist" aria-label="Tệp cấu hình">
+                <button type="button" class="t-tab is-active" role="tab" aria-selected="true" data-tab="profile">profile.js</button>
+                <button type="button" class="t-tab" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
+              </div>
+              <span class="terminal-title mono">gbaodev@node</span>
             </div>
-            <div class="terminal-body mono">
+            <div class="terminal-body mono" data-tab-panel="profile">
               <div class="t-line"><span class="t-prompt">$</span> node profile.js</div>
               <div class="t-line t-dim">[SYS] Node.js · Vanilla JS · REST · SQL/NoSQL</div>
               <div class="t-line t-bright">[OK] Kiến trúc tách lớp rõ ràng, ít phụ thuộc</div>
               <div class="t-line t-bright">[OK] Tối ưu truy vấn và độ trễ phản hồi</div>
               <div class="t-line"><span class="t-prompt">$</span> <span class="t-cursor">_</span></div>
             </div>
+            <div class="terminal-body mono" data-tab-panel="stack" hidden>
+              <div class="t-line t-dim">{</div>
+              <div class="t-line t-bright">  "runtime": "Node.js 22 LTS",</div>
+              <div class="t-line t-bright">  "frontend": ["HTML5", "CSS3", "Vanilla JS"],</div>
+              <div class="t-line t-bright">  "data": ["PostgreSQL", "Redis"],</div>
+              <div class="t-line t-dim">}</div>
+            </div>
             <div class="terminal-status mono">
               <span>main</span>
-              <span>Ln 4, Col 1</span>
-              <span>UTF-8 · JavaScript</span>
+              <span id="terminal-meta">Ln 4, Col 1</span>
+              <span>UTF-8</span>
             </div>
           </div>
           <div class="about-content scroll-reveal">
@@ -283,10 +296,10 @@
           <h2 class="section-title">Dự án tiêu biểu</h2>
         </div>
         <div class="projects-grid">
-          <article class="project-card scroll-reveal">
-            <div class="project-top mono"><span>API Gateway</span><span>2026</span></div>
-            <h3>Hệ thống giám sát API</h3>
-            <p>Điều phối request, ghi nhận độ trễ thời gian thực và cảnh báo khi dịch vụ vượt ngưỡng.</p>
+          <article class="project-card project-featured scroll-reveal">
+            <div class="project-top mono"><span>API Gateway</span><span class="project-state">Production · 2026</span></div>
+            <h3>Hệ thống giám sát &amp; điều phối API</h3>
+            <p>Điều phối request đa luồng, ghi nhận độ trễ theo thời gian thực qua WebSocket và tự động cảnh báo khi dịch vụ vượt ngưỡng.</p>
             <div class="project-tech mono"><span>Node.js</span><span>WebSocket</span><span>Redis</span></div>
           </article>
           <article class="project-card scroll-reveal">

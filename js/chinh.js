@@ -46,6 +46,45 @@
     manKhoiDong.remove();
   }
 
+  // Đếm số mượt cho các chỉ số Hero sau khi mở màn
+  const danhSachSo = document.querySelectorAll('.metric-value[data-count]');
+  if (danhSachSo.length > 0 && !giamChuyenDong) {
+    const batDauDem = performance.now() + (manKhoiDong ? 1100 : 100);
+    const thoiLuongDem = 1000;
+    danhSachSo.forEach((el) => {
+      const mucTieu = Number(el.dataset.count);
+      const hauTo = el.dataset.suffix || '';
+      if (!Number.isFinite(mucTieu)) return;
+      (function capNhatSo(bayGio) {
+        const tienDo = Math.max(0, Math.min((bayGio - batDauDem) / thoiLuongDem, 1));
+        const giaTri = Math.round((1 - Math.pow(1 - tienDo, 3)) * mucTieu);
+        el.textContent = `${giaTri}${hauTo}`;
+        if (tienDo < 1) requestAnimationFrame(capNhatSo);
+      })(performance.now());
+    });
+  }
+
+  // Chuyển tab trong khối Terminal (profile.js / stack.json)
+  const cacTabTerminal = document.querySelectorAll('.t-tab[data-tab]');
+  const cacPanelTerminal = document.querySelectorAll('.terminal-body[data-tab-panel]');
+  const thongTinTerminal = layEl('terminal-meta');
+  cacTabTerminal.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const tenTab = tab.dataset.tab;
+      cacTabTerminal.forEach((t) => {
+        const dangChon = t.dataset.tab === tenTab;
+        t.classList.toggle('is-active', dangChon);
+        t.setAttribute('aria-selected', String(dangChon));
+      });
+      cacPanelTerminal.forEach((panel) => {
+        panel.hidden = panel.dataset.tabPanel !== tenTab;
+      });
+      if (thongTinTerminal) {
+        thongTinTerminal.textContent = tenTab === 'stack' ? 'JSON · 5 lines' : 'Ln 4, Col 1';
+      }
+    });
+  });
+
   // Hiện dần các khối khi cuộn tới
   const danhSachKhoi = document.querySelectorAll('.scroll-reveal');
   if ('IntersectionObserver' in window) {
