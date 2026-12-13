@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gia Bảo — Full-Stack Developer</title>
   <meta name="description" content="Gia Bảo — Lập trình viên Full-Stack Node.js &amp; JavaScript." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2319191b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='600' fill='%23ededed'%3Egb%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f13' stroke='%2334d399' stroke-opacity='0.35'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23eef0f5'%3Egb%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -26,9 +26,11 @@
       <div class="boot-pct"><span>GBAO.DEV</span><span id="boot-n">0%</span></div>
     </div>
   </div>
+
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#hero" class="brand" aria-label="gbaodev.vn - về đầu trang">
+        <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-text">gbaodev<span class="muted">.vn</span></span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
@@ -64,13 +66,15 @@
           <div class="hero-status">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Sẵn sàng nhận dự án</span>
+            <span class="status-sep" aria-hidden="true">·</span>
+            <span class="mono status-loc">TP.HCM, VN</span>
           </div>
           <h1 class="hero-title">
             Gia Bảo
             <span class="hero-title-sub">Full-Stack Developer</span>
           </h1>
           <p class="hero-desc">
-            Phát triển hệ thống web với Node.js và JavaScript thuần. Ưu tiên cấu trúc gọn, tốc độ phản hồi nhanh và dễ bảo trì.
+            Xây dựng hệ thống web với Node.js và JavaScript thuần. Ưu tiên kiến trúc rõ ràng, tốc độ phản hồi thấp và mã nguồn dễ bảo trì lâu dài.
           </p>
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">
@@ -108,23 +112,16 @@
           <path id="strap-edge" class="strap-edge" d="M0 0"/>
           <path id="strap-base" class="strap-base" d="M0 0"/>
           <text class="strap-text mono">
-            <textPath href="#strap-path" startOffset="78">GBAO.DEV / NODE.JS / FULL-STACK / GBAO.DEV / NODE.JS / FULL-STACK</textPath>
+            <textPath href="#strap-path" startOffset="36">GBAO.DEV · NODE.JS · FULL-STACK · GBAO.DEV · NODE.JS</textPath>
           </text>
         </svg>
 
         <div id="lanyard-card" class="lanyard-card" role="img" aria-label="Thẻ nhân sự Gia Bảo Dev">
           <div class="card-clip" aria-hidden="true">
-            <svg viewBox="0 0 34 44">
-              <defs>
-                <linearGradient id="mt" x1="0" x2="1">
-                  <stop offset="0" stop-color="#52525b"/>
-                  <stop offset=".5" stop-color="#d4d4d8"/>
-                  <stop offset="1" stop-color="#52525b"/>
-                </linearGradient>
-              </defs>
-              <path d="M7 0h20a7 7 0 0 1 7 7v10l-5 6v15a6 6 0 0 1-6 6h-12a6 6 0 0 1-6-6V23l-5-6V7a7 7 0 0 1 7-7z" fill="url(#mt)" stroke="#27272a"/>
-              <rect x="12" y="10" width="10" height="8" rx="4" fill="#141415"/>
-              <rect x="11" y="28" width="12" height="3" rx="1.5" fill="#141415" opacity=".6"/>
+            <svg viewBox="0 0 28 32" fill="none">
+              <rect x="7" y="1" width="14" height="10" rx="3" fill="#272c36" stroke="#475063" stroke-width="1"/>
+              <rect x="4" y="9" width="20" height="19" rx="4" fill="#181c24" stroke="#3c4352" stroke-width="1"/>
+              <circle cx="14" cy="18.5" r="2.5" fill="#0d0f13" stroke="#525b6e" stroke-width="1"/>
             </svg>
           </div>
           <div class="card-face">
@@ -132,8 +129,9 @@
             <img id="card-avatar-img" class="card-photo" src="https://files.catbox.moe/2id3vl.jpeg" alt="Ảnh đại diện Gia Bảo" draggable="false" />
             <div class="card-shade"></div>
             <div class="card-sheen" aria-hidden="true"></div>
+            <div class="card-frame" aria-hidden="true"></div>
             <div class="card-head mono">
-              <span>gbaodev.vn</span>
+              <span class="card-brand"><i class="card-led" aria-hidden="true"></i>gbaodev.vn</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
                 <path d="M6 8.5a5 5 0 0 1 0 7"/><path d="M10 6a9 9 0 0 1 0 12"/><path d="M14 3.5a13 13 0 0 1 0 17"/>
               </svg>
@@ -144,7 +142,7 @@
               <div class="card-meta mono">
                 <div><i>ID</i><b>GBD-2026</b></div>
                 <div><i>Core</i><b>Node/JS</b></div>
-                <div><i>State</i><b>Active</b></div>
+                <div><i>State</i><b class="is-active">Active</b></div>
               </div>
               <div class="card-barcode" aria-hidden="true"></div>
             </div>
@@ -193,8 +191,9 @@
               <div class="terminal-tabs mono" role="tablist" aria-label="Tệp cấu hình">
                 <button type="button" class="t-tab is-active" role="tab" aria-selected="true" data-tab="profile">profile.js</button>
                 <button type="button" class="t-tab" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
+                <button type="button" class="t-tab" role="tab" aria-selected="false" data-tab="health">health.sh</button>
               </div>
-              <span class="terminal-title mono">gbaodev@node</span>
+              <span class="terminal-title mono">node:22</span>
             </div>
             <div class="terminal-body mono" data-tab-panel="profile">
               <div class="t-line"><span class="t-prompt">$</span> node profile.js</div>
@@ -207,8 +206,14 @@
               <div class="t-line t-dim">{</div>
               <div class="t-line t-bright">  "runtime": "Node.js 22 LTS",</div>
               <div class="t-line t-bright">  "frontend": ["HTML5", "CSS3", "Vanilla JS"],</div>
-              <div class="t-line t-bright">  "data": ["PostgreSQL", "Redis"],</div>
+              <div class="t-line t-bright">  "storage": ["PostgreSQL", "Redis"],</div>
               <div class="t-line t-dim">}</div>
+            </div>
+            <div class="terminal-body mono" data-tab-panel="health" hidden>
+              <div class="t-line"><span class="t-prompt">$</span> curl -s https://gbaodev.vn/health</div>
+              <div class="t-line t-bright">HTTP/2 200 · p95 latency 18ms</div>
+              <div class="t-line t-dim">workers: 4 online · memory: 64MB</div>
+              <div class="t-line"><span class="t-prompt">$</span> <span class="t-cursor">_</span></div>
             </div>
             <div class="terminal-status mono">
               <span>main</span>
@@ -236,54 +241,67 @@
           <span class="section-tag mono">02 / Năng lực</span>
           <h2 class="section-title">Năng lực cốt lõi</h2>
         </div>
-        <div class="cards-grid">
-          <article class="feature-card scroll-reveal">
-            <div class="card-head-row">
-              <div class="card-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-                </svg>
-              </div>
-              <span class="mono card-code">01</span>
-            </div>
-            <h3>Frontend</h3>
-            <p>HTML5, CSS3 và JavaScript thuần. Giao diện phản hồi nhanh, không phụ thuộc thư viện nặng.</p>
-          </article>
-          <article class="feature-card scroll-reveal">
-            <div class="card-head-row">
-              <div class="card-icon">
+        <div class="bento-grid">
+          <article class="bento-tile bento-wide scroll-reveal">
+            <div class="tile-head">
+              <div class="tile-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
                 </svg>
               </div>
-              <span class="mono card-code">02</span>
+              <span class="mono tile-code">01 · Backend &amp; API</span>
             </div>
-            <h3>Backend</h3>
-            <p>Node.js, REST API, xử lý bất đồng bộ, hàng đợi tác vụ và tối ưu luồng dữ liệu.</p>
+            <h3>Kiến trúc Node.js &amp; xử lý dữ liệu</h3>
+            <p>Thiết kế REST API, WebSocket thời gian thực, hàng đợi tác vụ nền và tối ưu truy vấn SQL/Redis chịu tải cao.</p>
+            <div class="tile-spec mono">
+              <span>REST / WS</span>
+              <span>Rate Limit</span>
+              <span>Caching</span>
+            </div>
           </article>
-          <article class="feature-card scroll-reveal">
-            <div class="card-head-row">
-              <div class="card-icon">
+
+          <article class="bento-tile scroll-reveal">
+            <div class="tile-head">
+              <div class="tile-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <span class="mono tile-code">02</span>
+            </div>
+            <h3>Frontend thuần</h3>
+            <p>HTML5, CSS3 và JavaScript thuần. Tối ưu FPS, không phụ thuộc thư viện nặng.</p>
+          </article>
+
+          <article class="bento-tile scroll-reveal">
+            <div class="tile-head">
+              <div class="tile-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                 </svg>
               </div>
-              <span class="mono card-code">03</span>
+              <span class="mono tile-code">03</span>
             </div>
-            <h3>Triển khai nhanh</h3>
-            <p>Dựng bản thử nghiệm thực tế nhanh gọn, kiểm soát chặt chẽ chất lượng mã nguồn.</p>
+            <h3>Triển khai thực dụng</h3>
+            <p>Dựng sản phẩm nhanh từ bản thử nghiệm đến production, mã nguồn dễ đọc và kiểm soát tốt.</p>
           </article>
-          <article class="feature-card scroll-reveal">
-            <div class="card-head-row">
-              <div class="card-icon">
+
+          <article class="bento-tile bento-wide scroll-reveal">
+            <div class="tile-head">
+              <div class="tile-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 </svg>
               </div>
-              <span class="mono card-code">04</span>
+              <span class="mono tile-code">04 · Bảo mật &amp; Hiệu năng</span>
             </div>
-            <h3>Bảo mật &amp; hiệu năng</h3>
-            <p>Kiểm soát dữ liệu đầu vào, phân quyền rõ ràng và tối ưu chỉ số Core Web Vitals.</p>
+            <h3>Kiểm soát đầu vào &amp; Core Web Vitals</h3>
+            <p>Xác thực chặt dữ liệu, phân quyền theo phiên, nén tài nguyên và giữ thời gian tải trang ở mức tối thiểu.</p>
+            <div class="tile-spec mono">
+              <span>Input Validation</span>
+              <span>Auth Session</span>
+              <span>Lighthouse Perf</span>
+            </div>
           </article>
         </div>
       </div>
@@ -295,19 +313,33 @@
           <span class="section-tag mono">03 / Dự án</span>
           <h2 class="section-title">Dự án tiêu biểu</h2>
         </div>
-        <div class="projects-grid">
+        <div class="projects-bento">
           <article class="project-card project-featured scroll-reveal">
-            <div class="project-top mono"><span>API Gateway</span><span class="project-state">Production · 2026</span></div>
-            <h3>Hệ thống giám sát &amp; điều phối API</h3>
-            <p>Điều phối request đa luồng, ghi nhận độ trễ theo thời gian thực qua WebSocket và tự động cảnh báo khi dịch vụ vượt ngưỡng.</p>
-            <div class="project-tech mono"><span>Node.js</span><span>WebSocket</span><span>Redis</span></div>
+            <div class="project-main">
+              <div class="project-top mono">
+                <span>API Gateway</span>
+                <span class="project-state">Production · 2026</span>
+              </div>
+              <h3>Hệ thống giám sát &amp; điều phối API</h3>
+              <p>Điều phối request đa luồng, ghi nhận độ trễ theo thời gian thực qua WebSocket và tự động cảnh báo khi dịch vụ vượt ngưỡng.</p>
+              <div class="project-tech mono">
+                <span>Node.js</span><span>WebSocket</span><span>Redis</span>
+              </div>
+            </div>
+            <div class="project-preview mono" aria-hidden="true">
+              <div class="preview-row"><span>GET /v1/orders</span><span class="is-ok">200 · 14ms</span></div>
+              <div class="preview-row"><span>POST /v1/auth</span><span class="is-ok">200 · 21ms</span></div>
+              <div class="preview-row"><span>WS /stream/metrics</span><span class="is-ok">live · 60fps</span></div>
+            </div>
           </article>
+
           <article class="project-card scroll-reveal">
             <div class="project-top mono"><span>Internal Tool</span><span>2025</span></div>
             <h3>Cổng quản lý quy trình Dev</h3>
             <p>Chuẩn hóa quy trình kiểm tra mã nguồn, phân quyền thành viên và theo dõi tiến độ phát hành.</p>
             <div class="project-tech mono"><span>JavaScript</span><span>Node.js</span><span>REST API</span></div>
           </article>
+
           <article class="project-card scroll-reveal">
             <div class="project-top mono"><span>E-Commerce</span><span>2025</span></div>
             <h3>Giao diện bán hàng thuần JS</h3>
@@ -380,7 +412,10 @@
     </div>
   </footer>
 
-  <!-- Trình phát nhạc nền gọn nhẹ -->
+  <!-- Toast thông báo khi sao chép -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
+
+  <!-- Trình phát nhạc nền -->
   <div id="music-widget" class="music-widget" aria-label="Trình phát nhạc nền">
     <div id="music-playlist-popover" class="music-playlist-popover" hidden>
       <div class="playlist-header">

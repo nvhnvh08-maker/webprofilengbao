@@ -42,8 +42,8 @@
   const SO_LAN_GIAI = 10;
   const TRONG_LUC = 0.55;
   const DO_CAN = 0.994;
-  const DIEM_TREO_Y = -70; // Neo phía trên mép trang để phần đầu dây khuất tự nhiên
-  const DIEM_NGHI_Y = 170;
+  const DIEM_TREO_Y = 56; // Neo ngay mép dưới thanh điều hướng 56px để dây không đâm xuyên menu
+  const DIEM_NGHI_Y = 175;
 
   const chuoiDiem = [];
   const diemCuoi = { x: 0, y: 0, cuX: 0, cuY: 0, trongSo: 0.5 };
@@ -66,15 +66,15 @@
     neoX = laManHinhNho ? rongSan / 2 : khungNeo.left - khungSan.left + khungNeo.width / 2;
     rongThe = theDeo.offsetWidth;
     caoThe = theDeo.offsetHeight;
-    const diemNghiY = laManHinhNho ? 124 : DIEM_NGHI_Y;
+    const diemNghiY = laManHinhNho ? 128 : DIEM_NGHI_Y;
     chieuDaiDot = (diemNghiY - DIEM_TREO_Y) / (SO_DOT - 1);
   }
 
   function khoiTaoDay() {
     doKichThuoc();
     const laManHinhNho = window.innerWidth <= 960;
-    // Trên điện thoại cho lệch nhẹ 0.16 để thẻ đung đưa tự nhiên mà không chạm mép màn hình
-    const huongX = laManHinhNho ? 0.16 : 0.4;
+    // Trên điện thoại cho lệch nhẹ 0.14 để thẻ đung đưa tự nhiên mà không chạm mép màn hình
+    const huongX = laManHinhNho ? 0.14 : 0.36;
     const huongY = Math.sqrt(1 - huongX * huongX);
     chuoiDiem.length = 0;
 

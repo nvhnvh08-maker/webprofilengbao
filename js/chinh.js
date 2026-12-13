@@ -64,10 +64,15 @@
     });
   }
 
-  // Chuyển tab trong khối Terminal (profile.js / stack.json)
+  // Chuyển tab trong khối Terminal (profile.js / stack.json / health.sh)
   const cacTabTerminal = document.querySelectorAll('.t-tab[data-tab]');
   const cacPanelTerminal = document.querySelectorAll('.terminal-body[data-tab-panel]');
   const thongTinTerminal = layEl('terminal-meta');
+  const MO_TA_TAB = {
+    profile: 'Ln 4, Col 1',
+    stack: 'JSON · 5 lines',
+    health: 'HTTP/2 200',
+  };
   cacTabTerminal.forEach((tab) => {
     tab.addEventListener('click', () => {
       const tenTab = tab.dataset.tab;
@@ -80,10 +85,29 @@
         panel.hidden = panel.dataset.tabPanel !== tenTab;
       });
       if (thongTinTerminal) {
-        thongTinTerminal.textContent = tenTab === 'stack' ? 'JSON · 5 lines' : 'Ln 4, Col 1';
+        thongTinTerminal.textContent = MO_TA_TAB[tenTab] || 'UTF-8';
       }
     });
   });
+
+  // Đánh dấu mục đang xem trên thanh điều hướng khi cuộn
+  const cacMucNav = document.querySelectorAll('.nav-links a[href^="#"]');
+  const cacSection = [...cacMucNav]
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && cacSection.length > 0) {
+    const boTheoDoiMuc = new IntersectionObserver(
+      (cacMuc) => {
+        cacMuc.forEach((muc) => {
+          if (!muc.isIntersecting) return;
+          const id = `#${muc.target.id}`;
+          cacMucNav.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    cacSection.forEach((sec) => boTheoDoiMuc.observe(sec));
+  }
 
   // Hiện dần các khối khi cuộn tới
   const danhSachKhoi = document.querySelectorAll('.scroll-reveal');
@@ -118,6 +142,28 @@
   window.addEventListener('scroll', capNhatThanhCuon, { passive: true });
   capNhatThanhCuon();
 
+  // Toast nhẹ khi sao chép email (tự ẩn sau 2.6s, tạm dừng nếu đang hover)
+  const hopToast = layEl('toast');
+  let henGioToast = null;
+  function hienToast(noiDung) {
+    if (!hopToast) return;
+    clearTimeout(henGioToast);
+    hopToast.textContent = noiDung;
+    hopToast.hidden = false;
+    requestAnimationFrame(() => hopToast.classList.add('is-visible'));
+    const henAn = () => {
+      henGioToast = setTimeout(() => {
+        hopToast.classList.remove('is-visible');
+        setTimeout(() => {
+          hopToast.hidden = true;
+        }, 200);
+      }, 2600);
+    };
+    hopToast.onmouseenter = () => clearTimeout(henGioToast);
+    hopToast.onmouseleave = henAn;
+    henAn();
+  }
+
   // Sao chép địa chỉ email liên hệ
   const nutSaoChepEmail = layEl('copy-email-btn');
   if (nutSaoChepEmail) {
@@ -126,23 +172,25 @@
       const nhan = nutSaoChepEmail.querySelector('span');
       const noiDungGoc = nhan ? nhan.textContent : email;
 
-      const hienThongBao = (thongBao) => {
-        if (!nhan) return;
-        nhan.textContent = thongBao;
-        setTimeout(() => {
-          nhan.textContent = noiDungGoc;
-        }, 2000);
+      const hienThongBao = (thongBao, coToast = true) => {
+        if (nhan) {
+          nhan.textContent = thongBao;
+          setTimeout(() => {
+            nhan.textContent = noiDungGoc;
+          }, 2000);
+        }
+        if (coToast) hienToast(`Đã sao chép ${email}`);
       };
 
       if (!navigator.clipboard) {
-        hienThongBao(email);
+        hienThongBao(email, false);
         return;
       }
 
       navigator.clipboard
         .writeText(email)
-        .then(() => hienThongBao('Đã sao chép email'))
-        .catch(() => hienThongBao(email));
+        .then(() => hienThongBao('Đã sao chép email', true))
+        .catch(() => hienThongBao(email, false));
     });
   }
 
