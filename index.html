@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gia Bảo — Full-Stack Developer</title>
   <meta name="description" content="Gia Bảo — Lập trình viên Full-Stack Node.js &amp; JavaScript." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f13' stroke='%2334d399' stroke-opacity='0.35'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23eef0f5'%3Egb%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0d10' stroke='%2334d399' stroke-opacity='0.4'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='600' fill='%23f3f0e9'%3Egb%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -41,7 +41,14 @@
         <a href="#contact">Liên hệ</a>
       </nav>
       <div class="nav-actions">
-        <a href="#contact" class="nb-btn nb-solid">Trao đổi công việc</a>
+        <button type="button" class="cmd-trigger mono" id="open-cmd-btn" aria-label="Mở bảng lệnh nhanh (Ctrl+K)" aria-haspopup="dialog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="cmd-trigger-label">Lệnh</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="#contact" class="nb-btn nb-solid">Trao đổi</a>
         <button type="button" class="nb-burger" id="navBurger" aria-label="Mở menu" aria-expanded="false" aria-controls="navMenu">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -74,7 +81,7 @@
             <span class="hero-title-sub">Full-Stack Developer</span>
           </h1>
           <p class="hero-desc">
-            Xây dựng hệ thống web với Node.js và JavaScript thuần. Ưu tiên kiến trúc rõ ràng, tốc độ phản hồi thấp và mã nguồn dễ bảo trì lâu dài.
+            Xây dựng hệ thống web với Node.js và JavaScript thuần. Ưu tiên kiến trúc rõ ràng, độ trễ thấp và mã nguồn sạch sẽ dễ bảo trì.
           </p>
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">
@@ -121,7 +128,7 @@
             <svg viewBox="0 0 28 32" fill="none">
               <rect x="7" y="1" width="14" height="10" rx="3" fill="#272c36" stroke="#475063" stroke-width="1"/>
               <rect x="4" y="9" width="20" height="19" rx="4" fill="#181c24" stroke="#3c4352" stroke-width="1"/>
-              <circle cx="14" cy="18.5" r="2.5" fill="#0d0f13" stroke="#525b6e" stroke-width="1"/>
+              <circle cx="14" cy="18.5" r="2.5" fill="#0c0d10" stroke="#525b6e" stroke-width="1"/>
             </svg>
           </div>
           <div class="card-face">
@@ -179,7 +186,7 @@
     <section id="about" class="section">
       <div class="container">
         <div class="section-header scroll-reveal">
-          <span class="section-tag mono">01 / Hồ sơ</span>
+          <span class="section-tag mono" data-scramble="01 / Hồ sơ" aria-label="01 / Hồ sơ">01 / Hồ sơ</span>
           <h2 class="section-title">Kỹ thuật và tư duy hệ thống</h2>
         </div>
         <div class="about-grid">
@@ -188,10 +195,12 @@
               <div class="terminal-dots" aria-hidden="true">
                 <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
               </div>
-              <div class="terminal-tabs mono" role="tablist" aria-label="Tệp cấu hình">
-                <button type="button" class="t-tab is-active" role="tab" aria-selected="true" data-tab="profile">profile.js</button>
-                <button type="button" class="t-tab" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
-                <button type="button" class="t-tab" role="tab" aria-selected="false" data-tab="health">health.sh</button>
+              <!-- Segmented Control từ Qiaomu UI Learn -->
+              <div class="seg mono" role="tablist" aria-label="Tệp cấu hình" data-segmented="terminal">
+                <span class="seg-pill" aria-hidden="true"></span>
+                <button type="button" class="seg-btn is-selected" role="tab" aria-selected="true" data-tab="profile">profile.js</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="stack">stack.json</button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-tab="health">health.sh</button>
               </div>
               <span class="terminal-title mono">node:22</span>
             </div>
@@ -238,10 +247,31 @@
     <section id="capabilities" class="section section-alt">
       <div class="container">
         <div class="section-header scroll-reveal">
-          <span class="section-tag mono">02 / Năng lực</span>
+          <span class="section-tag mono" data-scramble="02 / Năng lực" aria-label="02 / Năng lực">02 / Năng lực</span>
           <h2 class="section-title">Năng lực cốt lõi</h2>
         </div>
+
+        <!-- Bento Grid lấy cảm hứng trực tiếp từ Qiaomu OCTA & Bento Specimen -->
         <div class="bento-grid">
+          <article class="bento-tile bento-tall scroll-reveal">
+            <div class="tile-head">
+              <span class="mono tile-code">01 · Độ ổn định</span>
+              <span class="mono tile-badge">SLA</span>
+            </div>
+            <div class="ring-box" aria-hidden="true">
+              <svg viewBox="0 0 112 112" class="sla-ring">
+                <circle cx="56" cy="56" r="46" class="ring-track"/>
+                <circle cx="56" cy="56" r="46" class="ring-fill"/>
+              </svg>
+              <div class="ring-mid">
+                <strong class="mono">99.4%</strong>
+                <span class="mono">Uptime</span>
+              </div>
+            </div>
+            <h3>Vận hành bền bỉ</h3>
+            <p>Kiểm soát lỗi rõ ràng, tự phục hồi tiến trình và giám sát độ trễ API liên tục.</p>
+          </article>
+
           <article class="bento-tile bento-wide scroll-reveal">
             <div class="tile-head">
               <div class="tile-icon">
@@ -249,14 +279,22 @@
                   <rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
                 </svg>
               </div>
-              <span class="mono tile-code">01 · Backend &amp; API</span>
+              <span class="mono tile-code">02 · Backend &amp; API</span>
             </div>
-            <h3>Kiến trúc Node.js &amp; xử lý dữ liệu</h3>
-            <p>Thiết kế REST API, WebSocket thời gian thực, hàng đợi tác vụ nền và tối ưu truy vấn SQL/Redis chịu tải cao.</p>
-            <div class="tile-spec mono">
-              <span>REST / WS</span>
-              <span>Rate Limit</span>
-              <span>Caching</span>
+            <div class="tile-split">
+              <div>
+                <h3>Kiến trúc Node.js &amp; dữ liệu</h3>
+                <p>Thiết kế REST API, WebSocket thời gian thực, hàng đợi tác vụ nền và tối ưu truy vấn SQL/Redis.</p>
+              </div>
+              <div class="spark-box" aria-hidden="true">
+                <div class="spark-head mono">
+                  <span>p95 Latency</span>
+                  <b class="is-accent">14ms</b>
+                </div>
+                <svg viewBox="0 0 120 36" class="spark-svg">
+                  <polyline points="0,30 18,22 36,25 54,15 72,18 90,9 106,12 120,5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
             </div>
           </article>
 
@@ -267,41 +305,23 @@
                   <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
                 </svg>
               </div>
-              <span class="mono tile-code">02</span>
+              <span class="mono tile-code">03</span>
             </div>
             <h3>Frontend thuần</h3>
-            <p>HTML5, CSS3 và JavaScript thuần. Tối ưu FPS, không phụ thuộc thư viện nặng.</p>
+            <p>HTML5, CSS3 và JavaScript thuần. Tối ưu 60fps, không phụ thuộc thư viện nặng.</p>
           </article>
 
           <article class="bento-tile scroll-reveal">
             <div class="tile-head">
               <div class="tile-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                </svg>
-              </div>
-              <span class="mono tile-code">03</span>
-            </div>
-            <h3>Triển khai thực dụng</h3>
-            <p>Dựng sản phẩm nhanh từ bản thử nghiệm đến production, mã nguồn dễ đọc và kiểm soát tốt.</p>
-          </article>
-
-          <article class="bento-tile bento-wide scroll-reveal">
-            <div class="tile-head">
-              <div class="tile-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 </svg>
               </div>
-              <span class="mono tile-code">04 · Bảo mật &amp; Hiệu năng</span>
+              <span class="mono tile-code">04</span>
             </div>
-            <h3>Kiểm soát đầu vào &amp; Core Web Vitals</h3>
-            <p>Xác thực chặt dữ liệu, phân quyền theo phiên, nén tài nguyên và giữ thời gian tải trang ở mức tối thiểu.</p>
-            <div class="tile-spec mono">
-              <span>Input Validation</span>
-              <span>Auth Session</span>
-              <span>Lighthouse Perf</span>
-            </div>
+            <h3>Bảo mật &amp; Web Vitals</h3>
+            <p>Kiểm soát dữ liệu đầu vào, phân quyền theo phiên và tối ưu tốc độ tải trang.</p>
           </article>
         </div>
       </div>
@@ -309,12 +329,22 @@
 
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-header scroll-reveal">
-          <span class="section-tag mono">03 / Dự án</span>
-          <h2 class="section-title">Dự án tiêu biểu</h2>
+        <div class="section-header section-header-row scroll-reveal">
+          <div>
+            <span class="section-tag mono" data-scramble="03 / Dự án" aria-label="03 / Dự án">03 / Dự án</span>
+            <h2 class="section-title">Dự án tiêu biểu</h2>
+          </div>
+          <!-- Bộ lọc Segmented Control từ Qiaomu UI Learn -->
+          <div class="seg mono" role="tablist" aria-label="Lọc dự án" data-segmented="projects">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" class="seg-btn is-selected" role="tab" aria-selected="true" data-filter="all">Tất cả</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="backend">Backend</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-filter="frontend">Frontend</button>
+          </div>
         </div>
+
         <div class="projects-bento">
-          <article class="project-card project-featured scroll-reveal">
+          <article class="project-card project-featured scroll-reveal" data-cat="backend">
             <div class="project-main">
               <div class="project-top mono">
                 <span>API Gateway</span>
@@ -333,14 +363,14 @@
             </div>
           </article>
 
-          <article class="project-card scroll-reveal">
+          <article class="project-card scroll-reveal" data-cat="backend">
             <div class="project-top mono"><span>Internal Tool</span><span>2025</span></div>
             <h3>Cổng quản lý quy trình Dev</h3>
             <p>Chuẩn hóa quy trình kiểm tra mã nguồn, phân quyền thành viên và theo dõi tiến độ phát hành.</p>
             <div class="project-tech mono"><span>JavaScript</span><span>Node.js</span><span>REST API</span></div>
           </article>
 
-          <article class="project-card scroll-reveal">
+          <article class="project-card scroll-reveal" data-cat="frontend">
             <div class="project-top mono"><span>E-Commerce</span><span>2025</span></div>
             <h3>Giao diện bán hàng thuần JS</h3>
             <p>Trang bán hàng không dùng framework nặng, tối ưu tải trang và thao tác giỏ hàng mượt mà.</p>
@@ -353,7 +383,7 @@
     <section id="journey" class="section section-alt">
       <div class="container">
         <div class="section-header scroll-reveal">
-          <span class="section-tag mono">04 / Kinh nghiệm</span>
+          <span class="section-tag mono" data-scramble="04 / Kinh nghiệm" aria-label="04 / Kinh nghiệm">04 / Kinh nghiệm</span>
           <h2 class="section-title">Hành trình phát triển</h2>
         </div>
         <div class="timeline">
@@ -388,7 +418,7 @@
     <section id="contact" class="section">
       <div class="container">
         <div class="cta-box scroll-reveal">
-          <span class="section-tag mono">05 / Liên hệ</span>
+          <span class="section-tag mono" data-scramble="05 / Liên hệ" aria-label="05 / Liên hệ">05 / Liên hệ</span>
           <h2>Cùng trao đổi công việc</h2>
           <p>Liên hệ trực tiếp qua email để trao đổi về dự án hoặc vị trí Full-Stack Developer.</p>
           <div class="cta-actions">
@@ -408,11 +438,58 @@
   <footer class="footer">
     <div class="container footer-inner mono">
       <span>© 2026 Gia Bảo · gbaodev.vn</span>
-      <span>Node.js · HTML · CSS · JS</span>
+      <span>Bấm ⌘K để mở bảng lệnh nhanh</span>
     </div>
   </footer>
 
-  <!-- Toast thông báo khi sao chép -->
+  <!-- Bảng lệnh nhanh (Command Palette từ Qiaomu UI Learn) -->
+  <div id="cmd-backdrop" class="cmd-backdrop" hidden>
+    <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-label="Bảng lệnh nhanh">
+      <div class="cmd-head">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Tìm mục hoặc thao tác nhanh..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm lệnh" />
+        <kbd class="cmd-esc mono">ESC</kbd>
+      </div>
+      <div class="cmd-body">
+        <p class="cmd-group mono">Điều hướng &amp; thao tác</p>
+        <div class="cmd-list" id="cmd-list">
+          <button type="button" class="cmd-item is-active" data-cmd="Hồ sơ kỹ thuật giới thiệu" data-action="scroll" data-target="#about">
+            <span class="cmd-name">Đi tới: Hồ sơ kỹ thuật</span>
+            <kbd class="mono">01</kbd>
+          </button>
+          <button type="button" class="cmd-item" data-cmd="Năng lực cốt lõi backend frontend" data-action="scroll" data-target="#capabilities">
+            <span class="cmd-name">Đi tới: Năng lực cốt lõi</span>
+            <kbd class="mono">02</kbd>
+          </button>
+          <button type="button" class="cmd-item" data-cmd="Dự án tiêu biểu api gateway" data-action="scroll" data-target="#projects">
+            <span class="cmd-name">Đi tới: Dự án tiêu biểu</span>
+            <kbd class="mono">03</kbd>
+          </button>
+          <button type="button" class="cmd-item" data-cmd="Kinh nghiệm hành trình" data-action="scroll" data-target="#journey">
+            <span class="cmd-name">Đi tới: Hành trình phát triển</span>
+            <kbd class="mono">04</kbd>
+          </button>
+          <button type="button" class="cmd-item" data-cmd="Sao chép email liên hệ contact@gbaodev.vn" data-action="copy-email">
+            <span class="cmd-name">Sao chép email: contact@gbaodev.vn</span>
+            <kbd class="mono">↵</kbd>
+          </button>
+          <button type="button" class="cmd-item" data-cmd="Phát tạm dừng nhạc nền audio" data-action="toggle-music">
+            <span class="cmd-name">Phát / Tạm dừng nhạc nền</span>
+            <kbd class="mono">♪</kbd>
+          </button>
+          <button type="button" class="cmd-item" data-cmd="Lên đầu trang hero thẻ đeo" data-action="scroll" data-target="#hero">
+            <span class="cmd-name">Cuộn về đầu trang</span>
+            <kbd class="mono">↑</kbd>
+          </button>
+        </div>
+        <p id="cmd-empty" class="cmd-empty" hidden>Không tìm thấy lệnh phù hợp</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
   <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
 
   <!-- Trình phát nhạc nền -->
@@ -487,6 +564,7 @@
 
   <script src="js/theDeo.js"></script>
   <script src="js/trinhPhatNhac.js"></script>
+  <script src="js/bangLenh.js"></script>
   <script src="js/chinh.js"></script>
   <script src="js/thanhDieuHuong.js"></script>
 </body>
